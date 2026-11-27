@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faixa de redes</title>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Página Home</a></li>
+        </ul>
+    </nav>
+    
+    <H2> Faixa de Rede </H2>
+
+    <div id="div-form-crud">
+        <form id="form-crud-network" class="form-crud-network">
+            <div class="form-field-crud">
+                <label for="branch_id"> Escolha o ID da filial: </label>
+                <select name="branch_id" id="branch_id">
+                    <option value="">Selecione...</option>
+                </select>
+            </div>
+            
+            <div class="form-field-crud">
+                <label for="ip_version"> Escolha a versão do IP: </label>
+                <select name="ip_version" id="ip_version">
+                    <option value="ipv4">Ipv4</option>
+                    <option value="ipv6">Ipv6</option>
+                </select>
+            </div>
+
+            <div class="form-field-crud">
+                <label for="description"> Digite a descrição da faixa: </label>
+                <input type="text" name="description" id="description" required>
+            </div>
+
+            <div class="form-field-crud">
+                <label for="collector_type"> Escolha o tipo de coleta: </label>
+                <select name="collector_type" id="collector_type">
+                    <option value="ping"> Coleta ICMP (só ping sem dados) </option>
+                    <option value="snmp"> Snmp </option>
+                    <option value="sgd"> Sgd </option>
+                </select>
+            </div>
+
+            <div class="form-field-crud">
+                <label for="ip_start"> Digite o início da faixa: </label>
+                <input type="text" name="ip_start" id="ip_start" required>
+            </div>
+
+            <div class="form-field-crud">
+                <label for="ip_end"> Digite o fim da faixa: </label>
+                <input type="text" name="ip_end" id="ip_end" required>
+            </div>
+
+            <button type="submit" value="Submit" id="btn-form-submit"> Enviar </button>
+            <button type="button" id="btn-form-cancel"> Cancelar </button>
+        </form>
+    </div>
+    
+    <br>
+
+    <div class="tbl-container">
+            <table id="tbl-network">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Filial</th>
+                        <th>Descrição</th>
+                        <th>Ip Versão</th>
+                        <th>Início da Faixa IP</th>
+                        <th>Fim da Faixa IP</th>
+                        <th>Coletor</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+
+    <script type="module" src="../js/crudNetworkMain.js"></script>
+</body>
+</html>

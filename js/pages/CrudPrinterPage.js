@@ -6,10 +6,10 @@ import { getAllBranches } from "../services/branchApi.js";
 
 export class CrudPrinterPage {
     constructor() {
-        this.table = document.getElementById('form-crud-printer');
+        this.form = document.getElementById('form-crud-printer');
         
         this.printerFormState = new PrinterFormState();        
-        this.formUi = new FormPrinterUi(this.table, this.printerFormState);
+        this.formUi = new FormPrinterUi(this.form, this.printerFormState);
     }
 
 
@@ -39,8 +39,6 @@ export class CrudPrinterPage {
     async loadData() {
         const branchesData = await getAllBranches();
         
-        // console.log(branchesData);
-        
         if (branchesData.length == 0) {
             throw console.error('Lista de Branches vazia!');
         }
@@ -48,7 +46,6 @@ export class CrudPrinterPage {
         this.printerFormState.setBranches(branchesData);
 
         const networksByBranchId = await getAllNetworks();
-        // console.log(networksByBranchId);
         if (networksByBranchId.length == 0) {
             throw console.error('Erro ao obter NetworksByBranchId vazia!');
         }

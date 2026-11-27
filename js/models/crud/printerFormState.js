@@ -1,6 +1,5 @@
 export class PrinterFormState {
     constructor() {
-        this.printer = {};
         this.branches = [];
         this.networksByBranchId = [];
     }

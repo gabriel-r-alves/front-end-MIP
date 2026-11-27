@@ -1,3 +1,5 @@
+import { postPrinter } from "../../services/printerApi.js";
+
 export class FormPrinterUi {
     constructor(form, printerFormState) {
         this.form = form;
@@ -23,13 +25,9 @@ export class FormPrinterUi {
                 
                 console.log(printer);
 
-                fetch("http://10.18.7.113:8000/printers", {
-                    method: "POST",
-                    headers: {'Content-Type': 'application/json'}, 
-                    body: JSON.stringify(printer)
-                }).then(res => {
-                    console.log("Request complete! response:", res);
-                });
+                postPrinter(printer);
+
+                this.form.reset();
             }
         );
 
@@ -37,11 +35,6 @@ export class FormPrinterUi {
         this.selectBranchCurrent.addEventListener('change',(event)=> {
             this.populateNetworkSelect(event.currentTarget.value);
         });
-    }
-
-
-    startUpdateDataApi() {
-
     }
 
 

@@ -1,16 +1,24 @@
-import { fetchDataApi } from "./api.js";
+import { fetchDataApi, postDataApi } from "./api.js";
 
 export async function getAllBranches() {
-    const data = await fetchDataApi('branches/');
+    const data = await fetchDataApi('branches');
     return data.branches
 }
 
 
-// export function getBranchById(branch_id) {    
-// }
+export async function getBranchById(branchId) {
+    const data = await fetchDataApi(`branches/${branchId}`);
+    return data
+}
 
 
-export async function getBranchNetworks(branch_id) {
-    const data = await fetchDataApi(`branches/${branch_id}/networks`);
+export async function getBranchNetworks(branchId) {
+    const data = await fetchDataApi(`branches/${branchId}/networks`);
     return data.networks
 }
+
+
+export async function postBranch(branchData) {
+    postDataApi('branches/', branchData)
+}
+
