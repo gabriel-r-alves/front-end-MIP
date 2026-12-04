@@ -1,8 +1,8 @@
 export class NetworkCrudState {
     constructor() {
-        this.network = {};
-        this.network_list = []
-        this.branch_list = [];
+        this.network = null;
+        this.network_list = null;
+        this.branch_list = null;
     }
 
     setNetwork(network) {

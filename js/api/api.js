@@ -1,6 +1,6 @@
 // temp
 export function getApiUrl() {
-    return 'http://10.18.7.113:8000/'
+    return 'http://10.18.7.87:8000/'
 }
 
 // Função genérica auxiliar para evitar repetição de código no fetch

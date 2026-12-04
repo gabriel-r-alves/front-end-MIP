@@ -1,20 +1,20 @@
 import { FormNetworkUi } from "../ui/network/formNetworkUi.js";
 import { NetworkTableUi} from "../ui/network/networkTblUi.js";
-import { NetworkCrudState } from "../models/crud/networkCrudState.js";
+import { NetworkCrudState } from "../state/networkCrudState.js";
 import { getAllBranches } from "../services/branchApi.js";
-import { getAllNetworks, updateNetwork } from "../services/networkApi.js"
+import { getAllNetworks, updateNetwork, insertNetwork } from "../services/networkApi.js"
 
 
 export class CrudNetworkPage {
     constructor(){
-        this.form = document.getElementById('form-crud-network');
-        this.table = document.getElementById('tbl-network');
+        this.form = document.getElementById('form-crud');
+        this.table = document.getElementById('tbl-crud');
 
-        this.networkCrudState = new NetworkCrudState();
+        this.crudState = new NetworkCrudState();
         
         this.formUi = new FormNetworkUi(
             this.form,
-            this.networkCrudState,
+            this.crudState,
             this.handlerSubmit,
             this.resetForm
         );
@@ -27,15 +27,16 @@ export class CrudNetworkPage {
 
     async init() {
         await this.loadData();
-        const network_data = this.networkCrudState.getNetworkList();
+        const networkData = this.crudState.getNetworkList();
+        const branchData = this.crudState.getBranchList();
         
-        const network_list = network_data.flatMap(
+        const network_list = networkData.flatMap(
             branch => branch.networks
         );
 
         this.tableUi.render(
             network_list,
-            this.networkCrudState.getBranchList()
+            branchData
         );
     }
 
@@ -47,7 +48,7 @@ export class CrudNetworkPage {
             throw new Error('Lista de Branches vazia!');
         }
 
-        this.networkCrudState.setBranchList(branchesData);
+        this.crudState.setBranchList(branchesData);
         this.formUi.fillForm();
 
         const networksData = await getAllNetworks();
@@ -56,36 +57,36 @@ export class CrudNetworkPage {
             throw new Error('Lista de Networks vazia!');
         }
 
-        this.networkCrudState.setNetworkList(networksData);        
+        this.crudState.setNetworkList(networksData);        
     }
 
     
     resetForm = () => {
-        this.networkCrudState.network = null;
+        this.crudState.network = null;
         this.formUi.clear();
     }
 
 
     handlerSubmit = async (networkData) => {
-        if (this.networkCrudState.network) {
+        const network = this.crudState.getNetwork();
+        
+        if (network) {
             await updateNetwork(
-                this.networkCrudState.network.id,
+                network.id,
                 networkData
             );
         } else {
-            await postNetwork(
-                networkData
-            )
+            await insertNetwork(networkData);
         }
 
-        this.networkCrudState.network = null;
+        this.crudState.network = null; // futuramente criar um clear network
 
         await this.loadData();
     }
 
 
     editNetwork = (network) => {
-        this.networkCrudState.network = network;
+        this.crudState.setNetwork(network);
         this.formUi.fillForm(network);
     }
 }

@@ -15,10 +15,10 @@
     <H2> Faixa de Rede </H2>
 
     <div id="div-form-crud">
-        <form id="form-crud-network" class="form-crud-network">
+        <form id="form-crud" class="form-crud">
             <div class="form-field-crud">
                 <label for="branch_id"> Escolha o ID da filial: </label>
-                <select name="branch_id" id="branch_id">
+                <select name="branch_id" id="branch_id" required>
                     <option value="">Selecione...</option>
                 </select>
             </div>
@@ -26,6 +26,7 @@
             <div class="form-field-crud">
                 <label for="ip_version"> Escolha a versão do IP: </label>
                 <select name="ip_version" id="ip_version">
+                    <option value="">Selecione...</option>
                     <option value="ipv4">Ipv4</option>
                     <option value="ipv6">Ipv6</option>
                 </select>
@@ -39,6 +40,7 @@
             <div class="form-field-crud">
                 <label for="collector_type"> Escolha o tipo de coleta: </label>
                 <select name="collector_type" id="collector_type">
+                    <option value="">Selecione...</option>
                     <option value="ping"> Coleta ICMP (só ping sem dados) </option>
                     <option value="snmp"> Snmp </option>
                     <option value="sgd"> Sgd </option>
@@ -46,13 +48,13 @@
             </div>
 
             <div class="form-field-crud">
-                <label for="ip_start"> Digite o início da faixa: </label>
-                <input type="text" name="ip_start" id="ip_start" required>
+                <label for="start_readable"> Digite o início da faixa: </label>
+                <input type="text" name="start_readable" id="start_readable" required>
             </div>
 
             <div class="form-field-crud">
-                <label for="ip_end"> Digite o fim da faixa: </label>
-                <input type="text" name="ip_end" id="ip_end" required>
+                <label for="end_readable"> Digite o fim da faixa: </label>
+                <input type="text" name="end_readable" id="end_readable" required>
             </div>
 
             <button type="submit" value="Submit" id="btn-form-submit"> Enviar </button>
@@ -63,7 +65,7 @@
     <br>
 
     <div class="tbl-container">
-            <table id="tbl-network">
+            <table id="tbl-crud">
                 <thead>
                     <tr>
                         <th>Id</th>

@@ -14,32 +14,54 @@
 
     <H2> Filial </H2>
 
-    <form id="form-crud-branch" class="form-crud-branch">
-        <div class="form-field-crud">
-            <label for="id"> Digite o ID da filial: </label>
-            <input type="number" name="id" id="id" required>
-        </div>
-        
-        <div class="form-field-crud">
-            <label for="type_branch"> Escolha entre matriz ou filial: </label>
-            <select name="type_branch" id="type_branch" required>
-                <option value="matriz"> Matriz </option>
-                <option value="filial"> Filial </option>
-            </select>
-        </div>
+    <div id="div-form-crud">
+        <form id="form-crud" class="form-crud">
+            <div class="form-field-crud">
+                <label for="id"> Digite o ID da filial: </label>
+                <input type="number" name="id" id="id" required>
+            </div>
+            
+            <div class="form-field-crud">
+                <label for="type_branch"> Escolha entre matriz ou filial: </label>
+                <select name="type_branch" id="type_branch">
+                    <option value="">Selecione...</option>
+                    <option value="matriz"> Matriz </option>
+                    <option value="filial"> Filial </option>
+                </select>
+            </div>
 
-        <div class="form-field-crud">
-            <label for="name"> Digite o nome da filial: </label>
-            <input type="text" name="name" id="name" required>
-        </div>
+            <div class="form-field-crud">
+                <label for="name"> Digite o nome da filial: </label>
+                <input type="text" name="name" id="name" required>
+            </div>
 
-        <div class="form-field-crud">
-            <label for="address"> Digite o endereço da filial: </label>
-            <input type="text" name="address" id="address">
-        </div>        
+            <div class="form-field-crud">
+                <label for="address"> Digite o endereço da filial: </label>
+                <input type="text" name="address" id="address">
+            </div>
 
-        <button type="submit" value="Submit"> Adicionar </button>
-    </form>
+            <button type="submit" value="Submit" id="btn-form-submit"> Enviar </button>
+            <button type="button" id="btn-form-cancel"> Cancelar </button>
+        </form>
+    </div>
+    
+    <br>
+
+    <div class="tbl_container">
+        <table id="tbl-crud">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Tipo</th>
+                    <th>Nome</th>
+                    <th>Endereço</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
 
     <script type="module" src="../js/crudBranchMain.js"></script>
 </body>

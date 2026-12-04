@@ -1,7 +1,9 @@
-export class NetworkTableUi{
-    constructor(table, onEdit) {
-        this.table = table;
-        this.onEdit = onEdit;
+import { TableUi } from "../crud/tblCrudUi.js"
+
+export class NetworkTableUi extends TableUi{
+    constructor(table, onEdit, branches) {
+        super(table, onEdit);
+        this.branches = branches;
     }
 
 
@@ -19,13 +21,6 @@ export class NetworkTableUi{
             );
         });
     }
-
-
-    clear() {
-        const tbody = this.table.querySelector('tbody');
-        tbody.replaceChildren();
-    }
-
 
     addRow(network, branchName) {
         const tbody = this.table.querySelector('tbody');

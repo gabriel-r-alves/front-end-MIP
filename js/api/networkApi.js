@@ -16,10 +16,11 @@ export async function insertNetwork(networkData) {
 }
 
 
-export async function updateNetwork(network_id, networkData) {
-    return await patchDataApi(`networks/${network_id}`, networkData);
+export async function updateNetwork(networkId, networkData) {
+    return await patchDataApi(`networks/${networkId}`, networkData);
 }
 
-export async function deleteNetwork(network_id) {
-    return await deleteDataApi(`networks/${network_id}/`);
+
+export async function deleteNetwork(networkId) {
+    return await deleteDataApi(`networks/${networkId}/`);
 }

@@ -1,4 +1,4 @@
-import { fetchDataApi, postDataApi } from "./api.js";
+import { fetchDataApi, postDataApi, patchDataApi } from "./api.js";
 
 export async function getAllBranches() {
     const data = await fetchDataApi('branches');
@@ -20,5 +20,15 @@ export async function getBranchNetworks(branchId) {
 
 export async function postBranch(branchData) {
     postDataApi('branches/', branchData)
+}
+
+
+export async function updateBranch(branchId, branchData) {
+    return await patchDataApi(`branches/${branchId}`, branchData);
+}
+
+
+export async function deleteNetwork(branchId) {
+    return await deleteDataApi(`branches/${branchId}/`);
 }
 
