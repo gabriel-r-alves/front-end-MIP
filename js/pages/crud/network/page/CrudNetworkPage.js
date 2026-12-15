@@ -1,8 +1,12 @@
-import { FormNetworkUi } from "../ui/network/formNetworkUi.js";
-import { NetworkTableUi} from "../ui/network/networkTblUi.js";
+import { FormNetworkUi } from "../ui/formNetworkUi.js";
+import { NetworkTableUi} from "../ui/networkTblUi.js";
+
 import { NetworkCrudState } from "../state/networkCrudState.js";
-import { getAllBranches } from "../services/branchApi.js";
-import { getAllNetworks, updateNetwork, insertNetwork } from "../services/networkApi.js"
+
+import { EntityNetwork } from "../entity/entityNetwork.js";
+
+import { getAllBranches } from "../../../../api/branchApi.js";
+import { getAllNetworks, updateNetwork, insertNetwork } from "../../../../api/networkApi.js"
 
 
 export class CrudNetworkPage {
@@ -10,17 +14,21 @@ export class CrudNetworkPage {
         this.form = document.getElementById('form-crud');
         this.table = document.getElementById('tbl-crud');
 
+        this.entity = new EntityNetwork();
+        
         this.crudState = new NetworkCrudState();
         
         this.formUi = new FormNetworkUi(
             this.form,
             this.crudState,
+            this.entity,
             this.handlerSubmit,
             this.resetForm
         );
         this.tableUi = new NetworkTableUi(
             this.table,
-            this.editNetwork
+            this.editNetwork,
+            this.entity,
         );
     }
 

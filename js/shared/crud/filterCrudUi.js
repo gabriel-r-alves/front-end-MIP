@@ -1,20 +1,14 @@
-export class FilterCrudUi{
+export class FilterCrudUI{
     constructor(
-        filter,
-        table,
-        crudState,        
+        filter
     ) {
         this.filter = filter;
-        this.table = table;
-        this.crudState = crudState;
 
-        this.filterFields = [];
-
-        // this.fieldSelect = document.getElementById('field-filter');
-        // this.operatorSelect = document.getElementById('operator-filter');
-        // this.valueContainer = document.getElementById('value-container');
-        // this.filtersList = document.getElementById('filters-list');
-        // this.inputs = document.getElementById('filters-inputs');
+        this.fieldSelect = document.getElementById('field-filter');
+        this.operatorSelect = document.getElementById('operator-filter');
+        this.valueContainer = document.getElementById('value-container');
+        this.filtersList = document.getElementById('filters-list');
+        this.inputs = document.getElementById('filters-inputs');
 
         this.fieldFilterMap = {
             'N° Serial': 'num_serial',
@@ -27,6 +21,21 @@ export class FilterCrudUi{
 
         this.setupEvents();
     }
+
+    redemFilter() {
+
+        const btnApply = document.createElement('button');
+        btnApply.textContent = 'Aplicar filtro';
+        btnApply.id = 'btn-apply-filter'
+
+
+    }
+
+    redemFilterForm(){
+        const divField = document.createElement('div');
+        this.filter = 
+    }
+
 
     setupEvents() {
         document

@@ -1,7 +1,14 @@
 export class TableUi{
-    constructor(table, onEdit) {
+    constructor(
+        table,
+        onEdit,
+        entity
+    ) {
         this.table = table;
         this.onEdit = onEdit;
+        this.entity = entity;
+
+        this.renderTblHeader();
     }
 
 
@@ -11,29 +18,30 @@ export class TableUi{
         if (objectList.length == 0){
             throw console.error('Lista vazia!')
         }
-
-        // this.renderTblHeader(objectList[0])
         
         objectList.forEach(object => {
             this.addRow(object);
         });
     }
 
-    // Ainda não implementado
-    renderTblHeader(object){
-        console.log(object)
+
+    renderTblHeader(){
         const thead = this.table.querySelector('thead');
-
-        thead.innerHTML = '';
-
         const row = thead.insertRow();
 
-        Object.keys(object).forEach(key => {
-            const th = document.createElement('th');
+        const attributesList = this.entity.attributesList;
+        const attributesMap = this.entity.attributesMap
 
-            th.textContent = key;
+        attributesList.forEach(attribute => {
+            let attributeValue = attributesMap[attribute]
 
-            row.appendChild(th);
+            if (attributeValue.visible){
+                const th = document.createElement('th');
+
+                th.textContent = attributeValue.label;
+
+                row.appendChild(th);
+            }
         });
     }
 
@@ -48,10 +56,10 @@ export class TableUi{
         const tbody = this.table.querySelector('tbody');
         const row = tbody.insertRow();
 
-        const entries = Object.values(object);
+        const attributesList = this.entity.attributesList
 
-        entries.forEach(object_value => {
-            row.insertCell().textContent = object_value;
+        attributesList.forEach(attribute => {
+            row.insertCell().textContent = object[attribute];
         });
         
         const actionCell = row.insertCell();

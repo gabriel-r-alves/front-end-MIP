@@ -1,14 +1,16 @@
-import { FormUi } from "../crud/formCrudUi.js"
+import { FormUi } from "../../../../shared/crud/formCrudUi.js"
 
 export class FormPrinterUi extends FormUi{
     constructor(
         form,
         printerFormState,
         handlerSubmit,
-        resetForm
+        resetForm,
+        entity
     ) {
         super(
             form,
+            entity,
             handlerSubmit,
             resetForm
         );
@@ -46,7 +48,8 @@ export class FormPrinterUi extends FormUi{
         const branches = this.crudState.getBranchList();
 
         branches.forEach(branch => {
-            const newOption = new Option(`${branch.id} ${branch.name}`, branch.id);
+            const newOption = new Option(`${branch.id} ${branch.name}`);
+            newOption.value = branch.id;
 
             this.selectBranchNative.appendChild(newOption);
             this.selectBranchCurrent.appendChild(newOption.cloneNode(true));
@@ -92,6 +95,7 @@ export class FormPrinterUi extends FormUi{
         this.populateBranchSelect();
 
         if (object.branch_current_id) {
+            this.selectBranchNative.value = object.branch_current_id;
             this.selectBranchCurrent.value = object.branch_current_id;
             this.populateNetworkSelect(object.branch_current_id);
             

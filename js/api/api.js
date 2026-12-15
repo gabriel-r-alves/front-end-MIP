@@ -1,9 +1,8 @@
 // temp
 export function getApiUrl() {
-    return 'http://10.18.7.87:8000/'
+    return 'http://10.18.7.85:8000/'
 }
 
-// Função genérica auxiliar para evitar repetição de código no fetch
 async function requestApi(path, options = {}) {
     const url = getApiUrl() + path;
     
@@ -18,17 +17,15 @@ async function requestApi(path, options = {}) {
     });
 
     if (!response.ok) {
-        // Tenta extrair a mensagem de erro da API se houver
         let errorDetails = '';
         try {
             errorDetails = await response.text();
         } catch (e) {
-            // ignora se não conseguir ler o texto
+            
         }
         throw new Error(`Erro na requisição (${response.status}): ${errorDetails || response.statusText}`);
     }
 
-    // Se a resposta for 204 No Content, não tenta converter para JSON
     if (response.status === 204) {
         return null;
     }
@@ -48,6 +45,7 @@ export async function fetchDataApi(path) {
 
 
 export async function postDataApi(path, objectData) {
+    console.log(objectData)
     try {
         return await requestApi(path, {
             method: 'POST',

@@ -1,13 +1,21 @@
-import { TableUi } from "../crud/tblCrudUi.js";
+import { TableUi } from "../../../../shared/crud/tblCrudUi.js";
 
 export class BranchTableUi extends TableUi{
-    constructor(table, onEdit) {
-        super(table, onEdit);
+    constructor(
+        table,
+        entity,
+        onEdit,
+    ) {
+        super(
+            table,
+            onEdit,
+            entity
+        );
     }
     
     processObject(object){
         delete object.company_id;
-        return object; // Retorna o objeto já sem a propriedade
+        return object;
     }
 
     render(branch_list) {

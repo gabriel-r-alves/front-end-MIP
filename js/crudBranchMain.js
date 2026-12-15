@@ -1,4 +1,4 @@
-import { CrudBranchPage } from "./pages/CrudBranchPage.js";
+import { CrudBranchPage } from "./pages/crud/branch/page/CrudBranchPage.js";
 
 const page = new CrudBranchPage();
 page.init();

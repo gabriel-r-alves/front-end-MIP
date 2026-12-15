@@ -1,16 +1,18 @@
-import { FormUi } from "../crud/formCrudUi.js";
+import { FormUi } from "../../../../shared/crud/formCrudUi.js";
 
 export class FormNetworkUi extends FormUi{
     constructor(
         form,
         networkCrudState,
+        entity,
         handlerSubmit,
         resetForm
     ) {
         super(
             form,
+            entity,
             handlerSubmit,
-            resetForm
+            resetForm,            
         );
 
         this.networkCrudState = networkCrudState;

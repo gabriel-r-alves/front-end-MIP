@@ -1,22 +1,31 @@
-import { BranchFormUi } from "../../../ui/branch/formBranchUi.js";
-import { BranchTableUi } from "../../../ui/branch/branchTblUi.js";
-import { BranchCrudState } from '../../../models/state/branchCrudState.js'
-import { getAllBranches, postBranch, updateBranch } from '../services/branchApi.js';
+import { BranchFormUi } from '../ui/formBranchUi.js';
+import { BranchTableUi } from '../ui/tblBranchUi.js';
+
+import { BranchCrudState } from '../state/branchCrudState.js'
+
+import { EntityBranch } from '../entity/entityBranch.js'
+
+import { getAllBranches, postBranch, updateBranch } from '../../../../api/branchApi.js';
 
 export class CrudBranchPage {
     constructor() {
         this.form = document.getElementById('form-crud');
         this.table = document.getElementById('tbl-crud');
+        
+        this.entity = new EntityBranch();
 
         this.crudState = new BranchCrudState();
 
         this.formUi = new BranchFormUi(
             this.form,
+            this.entity,
             this.handlerSubmit,
             this.resetForm
         );
+
         this.tableUi = new  BranchTableUi(
             this.table,
+            this.entity,
             this.editBranch
         );
     }
@@ -63,12 +72,12 @@ export class CrudBranchPage {
             throw new Error('Lista de Branches vazia!');
         }
 
-        this.branchCrudState.setBranchList(branchesData);
+        this.crudState.setBranchList(branchesData);
     }
 
 
     handlerSubmit = async (branchData) => {
-        const branch = this.branchCrudState.getBranch();
+        const branch = this.crudState.getBranch();
         
         if (branch) {
             await updateBranch(
@@ -79,20 +88,20 @@ export class CrudBranchPage {
             await postBranch(branchData);
         }
 
-        this.branchCrudState.branch = null; // futuramente criar um clear branch
+        this.crudState.branch = null; // futuramente criar um clear branch
 
         await this.loadData();
     }
 
 
     resetForm = () => {
-        this.branchCrudState.branch = null;
+        this.crudState.branch = null;
         this.formUi.clear();
     }
 
 
     editBranch = async (branch) => {
-        this.branchCrudState.setBranch(branch);
+        this.crudState.setBranch(branch);
         this.formUi.fillForm(branch);
     }
 }

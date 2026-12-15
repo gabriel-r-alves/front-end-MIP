@@ -1,4 +1,4 @@
-import { CrudPrinterPage } from "./pages/CrudPrinterPage.js"
+import { CrudPrinterPage } from "./pages/crud/printer/page/CrudPrinterPage.js"
 
 const page = new CrudPrinterPage();
 page.init();

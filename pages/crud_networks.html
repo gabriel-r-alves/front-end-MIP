@@ -16,49 +16,6 @@
 
     <div id="div-form-crud">
         <form id="form-crud" class="form-crud">
-            <div class="form-field-crud">
-                <label for="branch_id"> Escolha o ID da filial: </label>
-                <select name="branch_id" id="branch_id" required>
-                    <option value="">Selecione...</option>
-                </select>
-            </div>
-            
-            <div class="form-field-crud">
-                <label for="ip_version"> Escolha a versão do IP: </label>
-                <select name="ip_version" id="ip_version">
-                    <option value="">Selecione...</option>
-                    <option value="ipv4">Ipv4</option>
-                    <option value="ipv6">Ipv6</option>
-                </select>
-            </div>
-
-            <div class="form-field-crud">
-                <label for="description"> Digite a descrição da faixa: </label>
-                <input type="text" name="description" id="description" required>
-            </div>
-
-            <div class="form-field-crud">
-                <label for="collector_type"> Escolha o tipo de coleta: </label>
-                <select name="collector_type" id="collector_type">
-                    <option value="">Selecione...</option>
-                    <option value="ping"> Coleta ICMP (só ping sem dados) </option>
-                    <option value="snmp"> Snmp </option>
-                    <option value="sgd"> Sgd </option>
-                </select>
-            </div>
-
-            <div class="form-field-crud">
-                <label for="start_readable"> Digite o início da faixa: </label>
-                <input type="text" name="start_readable" id="start_readable" required>
-            </div>
-
-            <div class="form-field-crud">
-                <label for="end_readable"> Digite o fim da faixa: </label>
-                <input type="text" name="end_readable" id="end_readable" required>
-            </div>
-
-            <button type="submit" value="Submit" id="btn-form-submit"> Enviar </button>
-            <button type="button" id="btn-form-cancel"> Cancelar </button>
         </form>
     </div>
     
@@ -67,16 +24,6 @@
     <div class="tbl-container">
             <table id="tbl-crud">
                 <thead>
-                    <tr>
-                        <th>Id</th>
-                        <th>Filial</th>
-                        <th>Descrição</th>
-                        <th>Ip Versão</th>
-                        <th>Início da Faixa IP</th>
-                        <th>Fim da Faixa IP</th>
-                        <th>Coletor</th>
-                        <th>Ação</th>
-                    </tr>
                 </thead>
                 <tbody>
                 </tbody>

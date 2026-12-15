@@ -1,11 +1,13 @@
-import { FormPrinterUi } from "../ui/printer/formPrinterUi.js"
-import { PrinterTableUi } from "../ui/printer/printerTblUI.js";
+import { FormPrinterUi } from "../ui/formPrinterUi.js"
+import { PrinterTableUi } from "../ui/printerTblUI.js";
 
-import { PrinterFormState } from "../models/state/printerCrudState.js";
+import { PrinterFormState } from "../state/printerCrudState.js";
 
-import { getAllPrinters, insertPrinter, updatePrinter } from "../services/printerApi.js";
-import { getAllBranches } from "../services/branchApi.js";
-import { getAllNetworks } from "../services/networkApi.js";
+import { EntityPrinter } from "../entity/entityPrinter.js";
+
+import { getAllPrinters, insertPrinter, updatePrinter } from "../../../../api/printerApi.js";
+import { getAllBranches } from "../../../../api/branchApi.js";
+import { getAllNetworks } from "../../../../api/networkApi.js";
 
 
 export class CrudPrinterPage {
@@ -14,16 +16,20 @@ export class CrudPrinterPage {
         this.table = document.getElementById('tbl-crud');
         
         this.crudState = new PrinterFormState();
+
+        this.entity = new EntityPrinter();
         
         this.formUi = new FormPrinterUi(
             this.form,
             this.crudState,
             this.handlerSubmit,
-            this.resetForm
+            this.resetForm,
+            this.entity,
         );
         this.tableUi = new PrinterTableUi(
             this.table,
-            this.onEdit
+            this.onEdit,
+            this.entity,
         )
     }
 
