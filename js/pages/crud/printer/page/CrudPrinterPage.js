@@ -1,7 +1,8 @@
-import { FormPrinterUi } from "../ui/formPrinterUi.js"
-import { PrinterTableUi } from "../ui/printerTblUI.js";
+import { FormPrinterUi } from "../ui/formPrinterUi.js";
+import { PrinterTableUi } from "../ui/printerTblUi.js";
+import { PrinterFilterUi } from "../ui/printerFilterUi.js";
 
-import { PrinterFormState } from "../state/printerCrudState.js";
+import { PrinterCrudState } from "../state/printerCrudState.js";
 
 import { EntityPrinter } from "../entity/entityPrinter.js";
 
@@ -12,12 +13,13 @@ import { getAllNetworks } from "../../../../api/networkApi.js";
 
 export class CrudPrinterPage {
     constructor() {
+        this.filter = document.getElementById('div-filter-crud');
         this.form = document.getElementById('form-crud');
         this.table = document.getElementById('tbl-crud');
-        
-        this.crudState = new PrinterFormState();
 
         this.entity = new EntityPrinter();
+
+        this.crudState = new PrinterCrudState(this.entity);
         
         this.formUi = new FormPrinterUi(
             this.form,
@@ -30,6 +32,13 @@ export class CrudPrinterPage {
             this.table,
             this.onEdit,
             this.entity,
+        );
+        this.filterUi = new PrinterFilterUi(
+            this.filter,
+            this.entity,
+            this.getValuesByField,
+            this.addNewFilter,
+            this.removeFilter,
         )
     }
 
@@ -45,26 +54,24 @@ export class CrudPrinterPage {
     }
 
 
-    refreshTable(){
-        const printerData = this.crudState.getPrinterList();
+    refreshTable() {
+        const printerData = this.crudState.getPrinterSortedList();
         this.tableUi.render(printerData);
+        
+        const filtersAcitve = this.crudState.getFilterList();
+        this.filterUi.renderFilterList(filtersAcitve);
     }
 
 
     startAutoUpdate() {
         const update = async () => {
             await this.loadData();
+            this.refreshTable();
 
-            setTimeout(
-                update,
-                5 * 60 * 1000
-            );
+            setTimeout(update, 5 * 60 * 1000);
         };
 
-        setTimeout(
-            update,
-            5 * 60 * 1000
-        );
+        setTimeout(update, 5 * 60 * 1000);
     }
 
 
@@ -95,19 +102,17 @@ export class CrudPrinterPage {
 
     handlerSubmit = async (printerData) => {
         const printer = this.crudState.getPrinter();
-            
+
         if (printer) {
-            await updatePrinter(
-                printer.num_serial,
-                printerData
-            );
+            await updatePrinter(printer.num_serial, printerData);
         } else {
             await insertPrinter(printerData);
         }
 
-        this.crudState.printer = null;
+        this.crudState.setPrinter(null);
 
         await this.loadData();
+        this.refreshTable();
     }
     
     
@@ -117,8 +122,35 @@ export class CrudPrinterPage {
     }
 
 
-    onEdit = async (printer) => {
+    onEdit = (printer) => {
         this.crudState.setPrinter(printer);
         this.formUi.fillForm(printer);
+    }
+
+
+    getValuesByField = (field) => {
+        const printers = this.crudState.getPrinterSortedList() ?? [];
+
+        const values = printers
+            .map(printer => printer[field])
+            .filter(value =>
+                value !== null &&
+                value !== undefined &&
+                value !== ''
+            );
+
+        return [...new Set(values)];
+    }
+
+
+    addNewFilter = (filter) => {
+        this.crudState.setNewFilter(filter);
+        this.refreshTable();
+    }
+
+
+    removeFilter = (filter) => {
+        this.crudState.removeFilter(filter);
+        this.refreshTable();
     }
 }

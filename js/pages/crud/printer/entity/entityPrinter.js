@@ -148,7 +148,7 @@ export class  EntityPrinter {
                 editable: true,
                 filterable: true,
                 defaultValue: null,
-                required: true
+                required: false
             },
             active: {
                 label: 'Ativo',

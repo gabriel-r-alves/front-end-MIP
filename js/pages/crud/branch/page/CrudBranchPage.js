@@ -1,5 +1,6 @@
 import { BranchFormUi } from '../ui/formBranchUi.js';
 import { BranchTableUi } from '../ui/tblBranchUi.js';
+import { BranchFilterUi } from '../ui/branchFilterUi.js'; 
 
 import { BranchCrudState } from '../state/branchCrudState.js'
 
@@ -9,12 +10,13 @@ import { getAllBranches, postBranch, updateBranch } from '../../../../api/branch
 
 export class CrudBranchPage {
     constructor() {
+        this.filter = document.getElementById('div-filter-crud');
         this.form = document.getElementById('form-crud');
         this.table = document.getElementById('tbl-crud');
         
         this.entity = new EntityBranch();
 
-        this.crudState = new BranchCrudState();
+        this.crudState = new BranchCrudState(this.entity);
 
         this.formUi = new BranchFormUi(
             this.form,
@@ -23,11 +25,19 @@ export class CrudBranchPage {
             this.resetForm
         );
 
-        this.tableUi = new  BranchTableUi(
+        this.tableUi = new BranchTableUi(
             this.table,
             this.entity,
-            this.editBranch
+            this.onEdit,
         );
+
+        this.filterUi = new BranchFilterUi(
+            this.filter,
+            this.entity,
+            this.getValuesByField,
+            this.addNewFilter,
+            this.removeFilter,
+        )
     }
 
     
@@ -43,8 +53,11 @@ export class CrudBranchPage {
 
     
     refreshTable(){
-        const data = this.crudState.getBranchList();
+        const data = this.crudState.getBranchSortedList();
         this.tableUi.render(data);
+
+        const filtersAcitve = this.crudState.getFilterList();
+        this.filterUi.renderFilterList(filtersAcitve);
     }
 
 
@@ -100,8 +113,35 @@ export class CrudBranchPage {
     }
 
 
-    editBranch = async (branch) => {
+    onEdit = (branch) => {
         this.crudState.setBranch(branch);
         this.formUi.fillForm(branch);
+    }
+
+
+    getValuesByField = (field) => {
+        const data = this.crudState.getBranchSortedList() ?? [];
+
+        const values = data
+            .map(network => network[field])
+            .filter(value =>
+                value !== null &&
+                value !== undefined &&
+                value !== ''
+            );
+        
+        return [...new Set(values)];
+    }
+
+
+    addNewFilter = (filter) => {
+        this.crudState.setNewFilter(filter);
+        this.refreshTable();
+    }
+
+
+    removeFilter = (filter) => {
+        this.crudState.removeFilter(filter);
+        this.refreshTable();
     }
 }

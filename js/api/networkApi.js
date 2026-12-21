@@ -2,7 +2,7 @@ import { fetchDataApi, postDataApi, patchDataApi } from "./api.js";
 
 export async function getAllNetworks() {
     const data = await fetchDataApi('networks/');
-        return data?.networks_by_branch_id || [];
+        return data?.networks || [];
 }
 
 export async function getNetworkById(network_id) {
