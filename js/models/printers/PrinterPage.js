@@ -1,8 +1,9 @@
-import { PrinterTableUI } from "../../ui/printerTblUI.js";
-import { FilterPrinterUI } from "../../ui/filterPrinterUI.js";
-import { FilterPrinter } from "../../models/FilterPrinter.js";
-import { getAllPrinters } from "../../services/printerApi.js";
-import { PrinterState } from "../../models/printerState.js";
+import { PrinterTableUI } from "../ui/printers/printerTblUI.js";
+import { FilterPrinterUI } from "../ui/printers/filterPrinterUI.js";
+import { FilterPrinter } from "./FilterPrinter.js";
+import { PrinterState } from "./printerState.js";
+import { getAllPrinters } from "../services/printerApi.js";
+
 
 export class PrinterPage {
     constructor() {
